@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 function App() {
   const [resume, setResume] = useState("");
@@ -204,6 +205,7 @@ function App() {
           }
         }
       `}</style>
+      <Analytics />
     </div>
   );
 }
