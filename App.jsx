@@ -19,7 +19,7 @@ function App() {
     setResult(null);
   
     try {
-      const response = await fetch("http://localhost:3001/api/roast", {
+      const response = await fetch("/api/roast", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

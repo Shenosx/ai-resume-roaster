@@ -1,3 +1,6 @@
+import path from "path";
+import { fileURLToPath } from "url";
+
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -6,7 +9,10 @@ import Anthropic from "@anthropic-ai/sdk";
 dotenv.config();
 
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 app.use(cors());
 app.use(express.json());
@@ -15,6 +21,10 @@ const client = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
 });
 
+// Serve React/Vite files
+app.use(express.static(path.join(__dirname, "dist")));
+
+// AI Resume Roast API
 app.post("/api/roast", async (req, res) => {
   try {
     const { resume } = req.body;
@@ -86,7 +96,6 @@ Do not include code fences.
     }
 
     return res.json(result);
-
   } catch (error) {
     console.error("AI error:", error);
 
@@ -96,8 +105,13 @@ Do not include code fences.
   }
 });
 
+// React SPA fallback
+app.get("/{*splat}", (req, res) => {
+  res.sendFile(path.join(__dirname, "dist", "index.html"));
+});
+
 app.listen(PORT, () => {
   console.log(
-    `🚀 Resume Roaster API running on http://localhost:${PORT}`
+    `🚀 Resume Roaster running on port ${PORT}`
   );
 });
