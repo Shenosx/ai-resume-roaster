@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.117.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.0.5",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.2.1"
+  },
+  "scripts": {
+    "dev": "vite"
+  },
+  "type": "module"
+}
