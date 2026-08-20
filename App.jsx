@@ -19,7 +19,7 @@ function App() {
     setResult(null);
   
     try {
-      const response = await fetch("/api/roast", {
+      const response = await fetch("https://ai-resume-roaster-production-d202.up.railway.app/api/roast", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
